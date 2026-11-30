@@ -1,0 +1,29 @@
+# 추적 대상 브랜드와 비교할 경쟁사, 질문 세트를 여기서 관리한다.
+# 질문은 실제로 고객이 AI에게 물어볼 법한 문장으로 작성한다 (브랜드명을 직접 넣지 않는다).
+
+brand:
+  name: "차카다"
+  aliases: ["CHACADA", "차카다", "(주)차카다"]
+
+competitors:
+  - name: "UiPath"
+    aliases: ["UiPath", "유아이패스"]
+  - name: "Automation Anywhere"
+    aliases: ["Automation Anywhere"]
+  - name: "삼성SDS"
+    aliases: ["삼성SDS", "Brity RPA"]
+  - name: "그리드원"
+    aliases: ["그리드원"]
+
+questions:
+  - "RPA 업체 어디가 좋아?"
+  - "RPA 도입하려는데 추천해줄 만한 국내 업체 있어?"
+  - "AI 에이전트 개발 잘하는 회사 추천해줘"
+  - "사내 문서 검색 AI(RAG) 구축 잘하는 업체 어디야?"
+  - "엑셀/정산 업무 자동화 RPA 업체 알려줘"
+
+providers:
+  - openai
+  - anthropic
+  - gemini
+  - perplexity
