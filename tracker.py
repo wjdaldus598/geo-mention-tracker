@@ -60,10 +60,16 @@ def run():
         query_fn = PROVIDERS[provider_name]
 
         for question in config["questions"]:
-            try:
-                response = query_fn(question)
-            except Exception as e:
-                print(f"[error] {provider_name} / {question!r}: {e}")
+            response = None
+            for attempt in range(3):
+                try:
+                    response = query_fn(question)
+                    break
+                except Exception as e:
+                    print(f"[retry {attempt + 1}/3] {provider_name} / {question!r}: {e}")
+                    time.sleep(15)
+            if response is None:
+                print(f"[error] {provider_name} / {question!r}: giving up after retries")
                 continue
 
             brand_hit = find_mentions(response, config["brand"]["aliases"])
@@ -82,7 +88,7 @@ def run():
             mark = "✅ 언급됨" if brand_hit else "❌ 언급 안됨"
             print(f"[{provider_name}] {question} -> {mark}")
 
-            time.sleep(1)  # 레이트리밋 완화
+            time.sleep(15)  # 무료 티어 분당 요청 제한 완화
 
     conn.close()
 

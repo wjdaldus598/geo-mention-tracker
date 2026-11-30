@@ -27,10 +27,9 @@ def query_anthropic(question: str) -> str:
 
 
 def query_gemini(question: str) -> str:
-    import google.generativeai as genai
-    genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
-    model = genai.GenerativeModel("gemini-2.0-flash")
-    resp = model.generate_content(question)
+    from google import genai
+    client = genai.Client(api_key=os.environ["GOOGLE_API_KEY"])
+    resp = client.models.generate_content(model="gemini-3.8-flash", contents=question)
     return resp.text
 
 
